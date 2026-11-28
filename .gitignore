@@ -1,0 +1,22 @@
+# Binaries and build output
+/bin/
+/dist/
+*.exe
+/hookrelay
+/receiver
+
+# SQLite databases (created by `make run`)
+*.db
+*.db-shm
+*.db-wal
+
+# Test and profiling artefacts
+*.out
+*.test
+*.prof
+
+# Local environment
+.env
+.env.*
+.idea/
+.vscode/
