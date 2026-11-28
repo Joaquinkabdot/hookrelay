@@ -269,7 +269,7 @@ func TestDeadLetterAfterMaxAttempts(t *testing.T) {
 func TestTimeoutIsARetryableFailure(t *testing.T) {
 	f := newFixture(t, func(c *dispatcher.Config) { c.RequestTimeout = 50 * time.Millisecond })
 	release := make(chan struct{})
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
 		select {
 		case <-release:
 		case <-r.Context().Done():

@@ -1,0 +1,29 @@
+# Local demo: hookrelay plus a receiver that verifies signatures and fails
+# 30% of requests so retries are visible in the logs.
+#
+#   docker compose up --build
+#   curl -s localhost:8080/v1/endpoints -d '{"url":"http://receiver:9000/webhooks","secret":"whsec_compose_demo_only"}'
+#   curl -s localhost:8080/v1/events -d '{"type":"invoice.paid","payload":{"amount":4200}}'
+services:
+  hookrelay:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      HOOKRELAY_LOG_FORMAT: text
+      HOOKRELAY_BACKOFF_BASE: 2s
+      HOOKRELAY_BACKOFF_MAX: 1m
+    volumes:
+      - hookrelay-data:/data
+
+  receiver:
+    build:
+      context: .
+      target: receiver
+    environment:
+      # Demo value only; real secrets belong in a secret manager.
+      WEBHOOK_SECRET: whsec_compose_demo_only
+      FAIL_RATE: "0.3"
+
+volumes:
+  hookrelay-data:
