@@ -45,6 +45,19 @@ jobs:
       - name: Build
         run: CGO_ENABLED=0 go build -trimpath ./...
 
+  bench:
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Runner hardware
+        run: lscpu | grep -E 'Model name|^CPU\(s\)'
+      - name: Benchmarks
+        run: go test -run '^$' -bench . -benchmem -count 5 ./pkg/signature ./internal/api | tee bench.txt
+
   docker:
     runs-on: ubuntu-latest
     needs: [test]
